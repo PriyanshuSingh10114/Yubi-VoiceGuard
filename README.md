@@ -119,7 +119,7 @@ Previous visual-system captures:
 
 See the [visual system and verification report](docs/VISUAL_SYSTEM.md) for the route and screenshot inventory.
 
-[Independent acceptance audit](docs/FINAL_ACCEPTANCE_AUDIT.md)
+[Independent acceptance audit](docs/FINAL_ACCEPTANCE_AUDIT.md) · [Final engineering hardening](docs/FINAL_ENGINEERING_HARDENING.md)
 
 ## Repository and limitations
 

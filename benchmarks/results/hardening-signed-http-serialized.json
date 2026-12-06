@@ -1,0 +1,56 @@
+{
+  "requested": 100000,
+  "http_requests": 102000,
+  "accepted": 100000,
+  "unique_persisted": 100000,
+  "events": 480000,
+  "concurrency": 8,
+  "seconds": 1147.1689456000004,
+  "calls_per_second": 87.17111841595163,
+  "status_counts": {
+    "200": 101000,
+    "409": 1000
+  },
+  "errors": {},
+  "expected": {
+    "bench-a": {
+      "INCOMPLETE": 10000,
+      "VIOLATION": 10000,
+      "PASS": 30000
+    },
+    "bench-b": {
+      "VIOLATION": 10000,
+      "PASS": 30000,
+      "INCOMPLETE": 10000
+    }
+  },
+  "persisted": {
+    "bench-a": {
+      "counts": {
+        "INCOMPLETE": 10000,
+        "PASS": 30000,
+        "VIOLATION": 10000
+      },
+      "total": 50000,
+      "p95_ms": 81.84497000002011,
+      "latency_sample": 50000
+    },
+    "bench-b": {
+      "counts": {
+        "INCOMPLETE": 10000,
+        "PASS": 30000,
+        "VIOLATION": 10000
+      },
+      "total": 50000,
+      "p95_ms": 82.24175499890407,
+      "latency_sample": 50000
+    }
+  },
+  "request_latency_ms": {
+    "p50": 74.50229999994917,
+    "p95": 155.63029999975697,
+    "p99": 360.8610999999655
+  },
+  "read_p95_ms": 150.2586999995401,
+  "read_samples": 3993
+}

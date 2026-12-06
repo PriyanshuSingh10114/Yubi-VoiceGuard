@@ -1,0 +1,60 @@
+{
+  "requested": 100000,
+  "http_requests": 102000,
+  "accepted": 99968,
+  "unique_persisted": 99968,
+  "events": 479847,
+  "concurrency": 8,
+  "seconds": 1066.5044715999993,
+  "calls_per_second": 93.73425303133072,
+  "status_counts": {
+    "200": 100968,
+    "409": 1000,
+    "500": 16
+  },
+  "errors": {
+    "primary_rejected": 32,
+    "RemoteProtocolError": 16
+  },
+  "expected": {
+    "bench-a": {
+      "VIOLATION": 9998,
+      "INCOMPLETE": 9998,
+      "PASS": 29990
+    },
+    "bench-b": {
+      "PASS": 29992,
+      "INCOMPLETE": 9995,
+      "VIOLATION": 9995
+    }
+  },
+  "persisted": {
+    "bench-a": {
+      "counts": {
+        "INCOMPLETE": 9998,
+        "PASS": 29990,
+        "VIOLATION": 9998
+      },
+      "total": 49986,
+      "p95_ms": 88.84163400034595,
+      "latency_sample": 49986
+    },
+    "bench-b": {
+      "counts": {
+        "INCOMPLETE": 9995,
+        "PASS": 29992,
+        "VIOLATION": 9995
+      },
+      "total": 49982,
+      "p95_ms": 102.36122999958752,
+      "latency_sample": 49982
+    }
+  },
+  "request_latency_ms": {
+    "p50": 37.53370000049472,
+    "p95": 158.09470000021975,
+    "p99": 1323.0659999990166
+  },
+  "read_p95_ms": 90.91579999949317,
+  "read_samples": 3642
+}

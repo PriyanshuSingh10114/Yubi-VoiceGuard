@@ -26,11 +26,11 @@ FastAPI accepts versioned events. An optional HMAC producer protocol binds reque
 
 ## 5. Invariants, Concurrency & Edge Conditions
 
-Tenant-scoped identities and unique sequence slots reject conflicting retries. Duplicate delivery produces no duplicate logical event. Reordering triggers full replay under the call's pinned snapshot. Explicit versioned re-audit may adopt a new policy. Detected sequence gaps and unverified configured prerequisites prevent a pass. Atomic writes bind each audit and its policy to the SHA-256 ledger. Evidence checks and state-isolation tests exercise the concurrency boundary.
+Tenant-scoped identities and unique sequence slots reject conflicting retries. Duplicate delivery produces no duplicate logical event. Reordering triggers full replay under the call's pinned snapshot. Explicit versioned re-audit may adopt a new policy. Detected sequence gaps and unverified configured prerequisites prevent a pass. Atomic writes bind each audit and its policy to the SHA-256 ledger. Read-snapshot tests verify that SQLite ingestion can commit during ledger verification. Idle escalation deadlines remain replay-driven.
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
-On Windows 11, Core i7-1360P and CPython 3.12.16, 100,000 core calls took 47.35 seconds at 2,112.1 calls/s and 0.345 ms P95. A separate 100,000-call SQLite run persisted all calls at 79.74 calls/s with 28.16 ms P95. Sustained local HTTP processed 2,000 calls at 77.6 calls/s with 120.81 ms P95 and no errors or timeouts. Deterministic fixtures yielded 36 true positives, 24 true negatives and three incomplete cases. The separately labeled semantic fixtures yielded six true positives, eight true negatives, one false positive and three false negatives (F1 0.75). These results describe synthetic fixtures.
+On Windows 11, Core i7-1360P and CPython 3.12.16, 100,000 core calls took 45.70 seconds at 2,188.38 calls/s and 0.331 ms P95. A separate 100,000-call SQLite run persisted all calls at 79.74 calls/s with 28.16 ms P95. After fixing SQLite writer contention, a 100,000-call signed HTTP repeat persisted every call at 87.17 calls/s with 155.63 ms request P95 and zero unexpected failures. Deterministic fixtures yielded 36 true positives, 24 true negatives and three incomplete cases. A separate 100-case semantic challenge set yielded 16 true positives, 31 true negatives, nine false positives and 44 false negatives (F1 0.38). These results describe synthetic fixtures.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 

@@ -1,5 +1,7 @@
 # VoiceGuard independent acceptance audit
 
+This record preserves the earlier acceptance measurements. The [final hardening report](FINAL_ENGINEERING_HARDENING.md) covers the subsequent read-snapshot verifier, held-out corpus and signed HTTP workload.
+
 **Verdict: CONDITIONAL.** VoiceGuard is a reusable, event-driven verifier for structured financial voice-agent evidence. It supports incremental ingestion and full per-call replay, with attributable findings and persistent revisions. The observed scope is a trusted local operator and synthetic or supplied events. Deployment at the average daily target is plausible from the measurements below. Production telephony integration, realistic peak demand, adversarial generalization and authenticated multi-tenant deployment remain unverified.
 
 | Official criterion | Status | Internal score | Basis for deduction |
