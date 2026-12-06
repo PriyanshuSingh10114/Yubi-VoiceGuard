@@ -20,6 +20,10 @@ Open `http://127.0.0.1:8000`. The entry point audits ten bundled calls and 24 tr
 docker compose run --build --rm -e VOICEGUARD_DB=sqlite:////tmp/evaluation.db voiceguard python scripts/evaluation.py --check
 ```
 
+## Worked investigation
+
+Open **Open worked investigation** on Overview to persist and inspect a fictional billing call. Use the event replay controls to step back from the disclosure to consent revocation, then compare the deterministic findings with the heuristic conversation alert. Tenant 1 can generate a historical workload from Audit Activity when the selected window has insufficient history. [Product verification and demonstration workflow](docs/FINAL_PRODUCT_CORRECTION.md)
+
 ## Local development and tests
 
 Requires Python 3.12, uv, and Node 22. Commands work in PowerShell and POSIX shells. Use `npm.cmd` in PowerShell if execution policy blocks the npm shim.
