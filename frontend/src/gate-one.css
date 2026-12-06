@@ -24,10 +24,6 @@
 .sidebar { background: var(--surface); border-color: var(--line); color: var(--muted); padding-top: 15px }
 .brand { color: var(--text); padding: 0 5px }
 .brand strong span { color: var(--text) }
-.brand-mark { color: var(--accent); background: var(--accent-bg); border-radius: 9px }
-.brand-mark svg:last-child { position: static; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round }
-.workspace-label { margin: 18px 0 22px; background: var(--background); border-color: var(--line) }
-.workspace-letter { background: var(--accent-bg); color: var(--accent) }
 .nav-group a { border-radius: 7px }
 .nav-group a.active { color: var(--accent); background: var(--accent-bg) }
 .nav-group a.active::before { background: var(--accent) }
@@ -150,16 +146,12 @@ main[data-view="overview"] { padding-top: 22px }
 }
 .sidebar { --radius: 8px }
 .nav-group a { min-height: 36px }
-.rail-status { flex: 1; min-width: 0 }
-.rail-stream { display: grid; place-items: center; width: 15px; flex: 0 0 15px; color: var(--muted) }
-.rail-stream.online { color: #13846a }
-[data-theme="dark"] .rail-stream.online { color: #63ceb0 }
-.rail-stream i { width: 7px; height: 7px; border-radius: 50%; background: currentColor }
+.brand { margin-bottom: 22px }
+.brand-mark { background: transparent; color: var(--accent) }
+.brand-mark svg:last-child { position: static }
+.sidebar-footer { justify-content: flex-end; border-top: 0 }
 .sidebar-footer .rail-toggle { flex: none }
-@media (min-width: 851px) {
-  .rail-collapsed .sidebar-footer { flex-direction: column }
-  .rail-collapsed .rail-stream { height: 15px }
-}
+
 
 .investigation-launch {
   display: flex;

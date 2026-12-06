@@ -665,7 +665,6 @@ function App() {
   const page = links.find(link => link.to === location.pathname)
     ?? links.find(link => location.pathname.startsWith(link.to + '/'))
   const live = useStream()
-  const shellConfig = useApi<{version: string; policy_version: string; semantic: string}>('/system/config', tenant)
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('voiceguard-theme', theme)
@@ -703,20 +702,16 @@ function App() {
     <aside ref={drawer} id="workspace-navigation" role={menu ? 'dialog' : undefined}
       aria-modal={menu || undefined} aria-label="Workspace navigation" className={'sidebar' + (menu ? ' sidebar-open' : '')}>
       <Link className="brand" to="/" aria-label="VoiceGuard overview" onClick={() => setMenu(false)}>
-        <span className="brand-mark"><svg viewBox="0 0 32 32" width="29" height="29" fill="none" aria-hidden="true">
-          <path d="M16 3.5 26 7v8.4c0 5.2-3.2 9.1-10 13.1-6.8-4-10-7.9-10-13.1V7L16 3.5Z" />
-          <path d="M9 15.5h3l2-4.5 2.6 9 2-6 1.4 1.5h3" />
+        <span className="brand-mark"><svg viewBox="0 0 34 34" width="32" height="32" aria-hidden="true">
+          <path fill="currentColor" d="M3 8h4.5l5.1 12.3L17.8 8h4.5L14.4 26h-3.5z" />
+          <path fill="currentColor" d="M26 8a9 9 0 1 1-8 13.1l3.3-1.7a5.3 5.3 0 1 0 4.7-7.7z" />
         </svg></span><span><strong>Voice<span>Guard</span></strong></span></Link>
-      <div className="workspace-label"><span className="workspace-letter"><AudioLines size={15} /></span><span><strong>Local workspace</strong><small>Synthetic evaluation</small></span></div>
       <button className="icon-button sidebar-close" aria-label="Close navigation" onClick={() => setMenu(false)}><X size={20} /></button>
       <nav aria-label="Main navigation">{['OPERATIONS', 'VERIFICATION', 'SYSTEM'].map(group =>
         <div className="nav-group" key={group}><span>{group}</span>{links.filter(link => link.group === group)
           .map(({to, name, icon: Icon}) => <NavLink to={to} key={to} end={to === '/'} title={collapsed ? name : undefined} aria-label={name} onClick={() => setMenu(false)}>
             <Icon size={17} /><span>{name}</span></NavLink>)}</div>)}</nav>
       <div className="sidebar-footer">
-        <span className={'rail-stream' + (live ? ' online' : '')} title={live ? 'Stream connected' : 'Stream disconnected'}><i /></span>
-        <div className="rail-status"><strong>{live ? 'Stream connected' : 'Stream disconnected'}</strong>
-          {shellConfig.data?.version && <small>VoiceGuard v{shellConfig.data.version}</small>}</div>
         <button className="icon-button rail-toggle" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!collapsed}
           aria-controls="workspace-navigation" onClick={() => setCollapsed(!collapsed)}>{collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}</button>
       </div>
