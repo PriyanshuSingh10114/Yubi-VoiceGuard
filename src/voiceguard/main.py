@@ -24,7 +24,7 @@ from .io import grouped, parse_input
 from .jobs import JobManager
 from .policy import canonical, default_policy, load_policy
 from .producer import authenticate, load_producers
-from .simulation import SCENARIOS, Simulation, generate
+from .simulation import SCENARIOS, Simulation, flagship_events, generate
 from .store import Store, calls, policies, reviews
 
 MAX_BYTES = 2_000_000
@@ -470,9 +470,29 @@ def create_app(db_url=None):
     def benchmarks(db=Depends(store)):
         return {"items": db.get_jobs("benchmark")}
 
+    @api.get("/benchmarks/recorded")
+    def recorded_benchmarks():
+        base = Path("benchmarks/results")
+        paths = {
+            "core": "acceptance-core.json",
+            "sqlite": "acceptance-persist-100k.json",
+            "http": "acceptance-http-final-spot.json",
+        }
+        return {
+            label: json.loads((base / filename).read_text(encoding="utf-8"))
+            for label, filename in paths.items()
+            if (base / filename).is_file()
+        }
+
     @api.get("/benchmarks/{job_id}")
     def benchmark_detail(job_id: Identifier, db=Depends(store)):
         return job(db, job_id, "benchmark")
+
+    @api.post("/demo/investigation")
+    def demo_investigation(db=Depends(store), active=Depends(policy), scope=Depends(tenant)):
+        return db.ingest(
+            flagship_events(scope), active, source="flagship-investigation", trusted=True
+        )
 
     @api.get("/dashboard/summary")
     def summary(window: Window = "all", db=Depends(store), scope=Depends(tenant)):

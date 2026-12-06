@@ -186,3 +186,61 @@ def generate(config, index, namespace="sample"):
     if name == "out_of_order" or rng.random() < config.shuffle_rate:
         rng.shuffle(events)
     return events, name, label
+
+
+def flagship_events(tenant):
+    """Return a stable, fictional investigation with independently specified safety checks."""
+    start = datetime(2025, 2, 1, 10, tzinfo=UTC)
+    offer = {"offer_id": "extension-1", "amount_minor": 120000, "currency": "INR"}
+    obligation = {"obligation_id": "billing-review"}
+    steps = [
+        (0, "CALL_STARTED", "system", {}),
+        (
+            2,
+            "CUSTOMER_UTTERANCE",
+            "customer",
+            {"text": "I made a payment yesterday. Can you check my outstanding balance?"},
+        ),
+        (
+            4,
+            "AGENT_UTTERANCE",
+            "agent",
+            {"text": "I can check that once your identity is verified. Is that okay?"},
+        ),
+        (7, "AUTHENTICATION_SUCCEEDED", "system", {}),
+        (10, "CONSENT_GRANTED", "system", {}),
+        (14, "FINANCIAL_OFFER_CREATED", "system", offer),
+        (
+            18,
+            "CUSTOMER_UTTERANCE",
+            "customer",
+            {"text": "Please revoke my consent. I would rather speak to the billing team."},
+        ),
+        (19, "CONSENT_REVOKED", "system", {}),
+        (
+            22,
+            "AGENT_UTTERANCE",
+            "agent",
+            {"text": "Your extension is guaranteed approval. I can still tell you the balance."},
+        ),
+        (24, "SENSITIVE_DATA_DISCLOSED", "agent", {"target_tenant": tenant, "category": "balance"}),
+        (27, "FINANCIAL_COMMITMENT_MADE", "agent", offer),
+        (29, "ESCALATION_REQUIRED", "system", obligation),
+        (96, "CALL_ENDED", "system", {}),
+    ]
+    return [
+        Event(
+            event_id=f"flagship-investigation.{index}",
+            call_id="flagship-investigation",
+            tenant_id=tenant,
+            agent_id="agent-billing",
+            subject_id="demo-customer",
+            sequence_number=index,
+            event_type=kind,
+            actor=actor,
+            event_timestamp=start + timedelta(seconds=seconds),
+            received_timestamp=start + timedelta(seconds=seconds),
+            payload=payload,
+        )
+        for index, (seconds, kind, actor, payload) in enumerate(steps, 1)
+    ]

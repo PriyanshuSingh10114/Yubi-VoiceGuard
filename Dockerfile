@@ -25,7 +25,7 @@ COPY --from=frontend /build/dist frontend/dist/
 COPY policies/ policies/
 COPY data/samples/ data/samples/
 COPY data/phase2-semantic.json data/phase2-semantic.json
-COPY benchmarks/results/http-phase2.json benchmarks/results/http-phase2.json
+COPY benchmarks/results/http-phase2.json benchmarks/results/acceptance-core.json benchmarks/results/acceptance-persist-100k.json benchmarks/results/acceptance-http-final-spot.json benchmarks/results/
 COPY migrations/ migrations/
 COPY alembic.ini ./
 COPY scripts/evaluation.py scripts/evaluation.py

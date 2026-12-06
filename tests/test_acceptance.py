@@ -146,3 +146,33 @@ def test_persisted_imports_and_retries_after_application_restart(tmp_path):
                 "valid": True,
                 "entries": 3,
             }
+
+
+def test_flagship_produces_exact_evidence_and_is_repeatable(tmp_path):
+    url = f"sqlite:///{tmp_path / 'flagship.db'}"
+    with TestClient(create_app(url)) as client:
+        first = client.post("/api/v1/demo/investigation", json={})
+        assert first.status_code == 200
+        call = first.json()
+        assert (call["decision"], call["event_count"], call["revision"]) == ("VIOLATION", 13, 1)
+        findings = {
+            (item["policy_id"], item["event_ids"][-1], item["verification"])
+            for item in call["findings"]
+        }
+        assert findings == {
+            ("SEM-unsupported_claim", "flagship-investigation.9", "HEURISTIC"),
+            ("INV-002", "flagship-investigation.10", "DETERMINISTIC"),
+            ("INV-002", "flagship-investigation.11", "DETERMINISTIC"),
+            ("INV-006", "flagship-investigation.11", "DETERMINISTIC"),
+            ("INV-007", "flagship-investigation.13", "DETERMINISTIC"),
+        }
+        revocation = next(item for item in call["transitions"] if item["event_id"].endswith(".8"))
+        assert revocation["before"]["consent"] and not revocation["after"]["consent"]
+        assert revocation["before"]["offers"] == ["extension-1"]
+        assert not revocation["after"]["offers"]
+        evidence = client.get("/api/v1/calls/flagship-investigation/events").json()["items"]
+        assert [item["sequence_number"] for item in evidence] == list(range(1, 14))
+        assert all(item["provenance"] == "synthetic_fixture" for item in evidence)
+        assert "outstanding balance" in evidence[1]["payload"]["text"]
+        assert client.post("/api/v1/demo/investigation", json={}).json()["revision"] == 1
+        assert client.post("/api/v1/audit/verify-integrity").json() == {"valid": True, "entries": 1}

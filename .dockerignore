@@ -20,6 +20,9 @@ docs
 benchmarks/**
 !benchmarks/results/
 !benchmarks/results/http-phase2.json
+!benchmarks/results/acceptance-core.json
+!benchmarks/results/acceptance-persist-100k.json
+!benchmarks/results/acceptance-http-final-spot.json
 **/.env
 **/.env.*
 **/*.pem
