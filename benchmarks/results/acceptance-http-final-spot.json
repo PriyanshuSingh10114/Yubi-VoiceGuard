@@ -1,0 +1,20 @@
+{
+  "calls_requested": 400,
+  "batch": 1,
+  "concurrency": 8,
+  "seconds": 6.31866109999828,
+  "requests_per_second": 63.304550389655944,
+  "calls_per_second": 63.304550389655944,
+  "events_per_second": 505.4868348614027,
+  "persisted": 400,
+  "sqlite_count": null,
+  "duplicate_revision": 1,
+  "errors": [],
+  "error_rate": 0.0,
+  "timeouts": 0,
+  "p50_ms": 43.6617999948794,
+  "p95_ms": 247.78249999508262,
+  "p99_ms": 1479.6032000012929,
+  "read_samples": 74,
+  "read_p95_ms": 93.0030000017723
+}

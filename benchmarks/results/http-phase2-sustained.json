@@ -1,0 +1,28 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "logical_processors": 16,
+  "python": "3.12.16",
+  "runs": [
+    {
+      "calls_requested": 2000,
+      "batch": 1,
+      "concurrency": 8,
+      "seconds": 25.772936299999856,
+      "requests_per_second": 77.60078156092797,
+      "calls_per_second": 77.60078156092797,
+      "events_per_second": 621.3106575675698,
+      "persisted": 2000,
+      "sqlite_count": 2000,
+      "duplicate_revision": 1,
+      "errors": [],
+      "error_rate": 0.0,
+      "timeouts": 0,
+      "p50_ms": 42.337199998655706,
+      "p95_ms": 120.81209999996645,
+      "p99_ms": 1684.9242000007507,
+      "read_samples": 317,
+      "read_p95_ms": 71.23629999841796
+    }
+  ]
+}

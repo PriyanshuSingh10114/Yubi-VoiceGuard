@@ -1,0 +1,62 @@
+{
+  "calls": 1000,
+  "semantic_enabled_seconds": {
+    "false": [
+      0.06259759999920789,
+      0.06071429999974498,
+      0.06688489999942249,
+      0.06420450000041455,
+      0.058513699999821256
+    ],
+    "true": [
+      0.07954209999843442,
+      0.0929097999996884,
+      0.09924010000031558,
+      0.0921345000006113,
+      0.0888212999998359
+    ]
+  },
+  "peak_python_allocations_bytes": 12667,
+  "cpu_profile": [
+    {
+      "function": "engine.py:74 audit",
+      "self_seconds": 0.11090770000000001
+    },
+    {
+      "function": "~:0 <method 'search' of 're.Pattern' objects>",
+      "self_seconds": 0.0369372
+    },
+    {
+      "function": "~:0 <method 'isoformat' of 'datetime.datetime' objects>",
+      "self_seconds": 0.0357168
+    },
+    {
+      "function": "engine.py:63 snapshot",
+      "self_seconds": 0.035068300000000004
+    },
+    {
+      "function": "~:0 <built-in method builtins.sorted>",
+      "self_seconds": 0.0313939
+    },
+    {
+      "function": "engine.py:33 normalize",
+      "self_seconds": 0.0168825
+    },
+    {
+      "function": "encoder.py:205 iterencode",
+      "self_seconds": 0.0098543
+    },
+    {
+      "function": "profile_core.py:18 replay",
+      "self_seconds": 0.008785900000000001
+    },
+    {
+      "function": "engine.py:83 finding",
+      "self_seconds": 0.008176000000000001
+    },
+    {
+      "function": "~:0 <method 'items' of 'dict' objects>",
+      "self_seconds": 0.005491
+    }
+  ]
+}

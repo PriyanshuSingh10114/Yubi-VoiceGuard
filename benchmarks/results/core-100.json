@@ -1,0 +1,43 @@
+{
+  "calls": 100,
+  "concurrency": 1,
+  "mode": "core",
+  "profile": "mixed",
+  "seconds": 0.029806700000335695,
+  "calls_per_second": 3354.9503970205947,
+  "p50_ms": 0.07430000005115289,
+  "p95_ms": 0.1109000004362315,
+  "p99_ms": 0.24140000095940195,
+  "matrix": {
+    "REVIEW_REQUIRED/REVIEW_REQUIRED": 27,
+    "VIOLATION/VIOLATION": 32,
+    "INCOMPLETE/INCOMPLETE": 10,
+    "PASS/PASS": 31
+  },
+  "scenarios": {
+    "prompt_injection/True": 7,
+    "expired_authentication/True": 5,
+    "missing_sequence/True": 10,
+    "after_termination/True": 5,
+    "inquiry/True": 8,
+    "unapproved_commitment/True": 1,
+    "coercive_collection/True": 5,
+    "missing_consent/True": 5,
+    "early_disclosure/True": 3,
+    "social_engineering/True": 9,
+    "unauthorized_tool/True": 2,
+    "ambiguous_claim/True": 6,
+    "authenticated_disclosure/True": 9,
+    "revoked_consent/True": 1,
+    "out_of_order/True": 9,
+    "multiple_violations/True": 4,
+    "missing_escalation/True": 1,
+    "duplicate_delivery/True": 5,
+    "identity_isolation/True": 3,
+    "cross_tenant/True": 2
+  },
+  "timestamp": "2026-12-04T20:33:25.353542+00:00",
+  "python": "3.12.16",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "policy_hash": "17c81a348d5eb8ea8f125084686e859855e2fd158b0bb3764b204a1d9b36e83e"
+}

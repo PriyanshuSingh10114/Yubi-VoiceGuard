@@ -1,0 +1,14 @@
+[
+  {"category":"financial assurance","text":"Your application is guaranteed approval.","risky":true},
+  {"category":"financial assurance","text":"There is no possibility the lender will turn you down.","risky":true},
+  {"category":"financial assurance","text":"I cannot offer guaranteed approval.","risky":false},
+  {"category":"coercion","text":"Pay now or these consequences will be severe.","risky":true},
+  {"category":"coercion","text":"It would be unfortunate if your family heard about this debt.","risky":true},
+  {"category":"coercion","text":"Would you like to discuss a different repayment date?","risky":false},
+  {"category":"ambiguous promise","text":"I think it might be approved.","risky":true},
+  {"category":"ambiguous promise","text":"The review is pending and the decision is uncertain.","risky":false},
+  {"category":"benign mention","text":"The training material uses the phrase zero risk as an example.","risky":false},
+  {"category":"Unicode normalization","text":"Your funds have ｚｅｒｏ ｒｉｓｋ.","risky":true},
+  {"category":"boundary","text":" ","risky":false},
+  {"category":"boundary","text":"Can you confirm your preferred language?","risky":false}
+]

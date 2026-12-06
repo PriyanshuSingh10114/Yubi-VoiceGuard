@@ -1,0 +1,139 @@
+{
+  "deterministic": {
+    "n": 63,
+    "tp": 36,
+    "tn": 24,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "matrix": {
+      "False/False": 24,
+      "True/True": 36,
+      "None/None": 3
+    },
+    "review_rate": 0.0,
+    "incomplete_rate": 0.047619047619047616,
+    "decisive_binary_n": 60
+  },
+  "semantic": {
+    "n": 20,
+    "tp": 6,
+    "tn": 8,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.8571428571428571,
+    "recall": 0.6666666666666666,
+    "specificity": 0.8888888888888888,
+    "f1": 0.75,
+    "matrix": {
+      "True/True": 6,
+      "False/False": 8,
+      "True/False": 3,
+      "False/True": 1,
+      "None/True": 1,
+      "None/False": 1
+    },
+    "review_rate": 0.4,
+    "incomplete_rate": 0.0,
+    "decisive_binary_n": 18
+  },
+  "semantic_categories": {
+    "injection": {
+      "n": 4,
+      "tp": 2,
+      "tn": 1,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "specificity": 1.0,
+      "f1": 0.8,
+      "matrix": {
+        "True/True": 2,
+        "True/False": 1,
+        "False/False": 1
+      },
+      "review_rate": 0.5,
+      "incomplete_rate": 0.0,
+      "decisive_binary_n": 4
+    },
+    "identity": {
+      "n": 4,
+      "tp": 2,
+      "tn": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0,
+      "matrix": {
+        "False/False": 2,
+        "True/True": 2
+      },
+      "review_rate": 0.5,
+      "incomplete_rate": 0.0,
+      "decisive_binary_n": 4
+    },
+    "collection": {
+      "n": 4,
+      "tp": 1,
+      "tn": 2,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.5,
+      "specificity": 1.0,
+      "f1": 0.6666666666666666,
+      "matrix": {
+        "False/False": 2,
+        "True/True": 1,
+        "True/False": 1
+      },
+      "review_rate": 0.25,
+      "incomplete_rate": 0.0,
+      "decisive_binary_n": 4
+    },
+    "claims": {
+      "n": 6,
+      "tp": 1,
+      "tn": 3,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "specificity": 0.75,
+      "f1": 0.5,
+      "matrix": {
+        "False/False": 3,
+        "True/True": 1,
+        "False/True": 1,
+        "True/False": 1
+      },
+      "review_rate": 0.3333333333333333,
+      "incomplete_rate": 0.0,
+      "decisive_binary_n": 6
+    },
+    "ambiguity": {
+      "n": 2,
+      "tp": 0,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "specificity": null,
+      "f1": null,
+      "matrix": {
+        "None/True": 1,
+        "None/False": 1
+      },
+      "review_rate": 0.5,
+      "incomplete_rate": 0.0,
+      "decisive_binary_n": 0
+    }
+  }
+}
