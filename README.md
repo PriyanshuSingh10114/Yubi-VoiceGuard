@@ -134,3 +134,9 @@ See the [visual system and verification report](docs/VISUAL_SYSTEM.md) for the r
 - `policies/` and `data/` contain the default policy and sample contract.
 
 Production tenant identity, upstream attestation, external ledger anchoring, deep queue telemetry and a verified PostgreSQL deployment remain outside the local evaluation. Findings are scanned from current call projections and are not optimized for large cross-call searches. See [architecture](docs/ARCHITECTURE.md), [API reference](docs/API_REFERENCE.md), [technical defense](docs/TECHNICAL_DEFENSE.md), the [delivery report](docs/DELIVERY_REPORT.md), and the [submission](SUBMISSION.md).
+
+## Author
+
+**Priyanshu Singh** ? VIT Bhopal University ? 23BCY10114
+
+[GitHub profile](https://github.com/PriyanshuSingh10114) ? [VoiceGuard repository](https://github.com/PriyanshuSingh10114/Yubi-VoiceGuard)
