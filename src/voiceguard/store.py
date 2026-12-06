@@ -1,6 +1,8 @@
 import json
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
+from sqlite3 import SQLITE_BUSY, SQLITE_LOCKED
+from threading import Lock
 from time import perf_counter
 
 from sqlalchemy import (
@@ -22,6 +24,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+from sqlalchemy.exc import OperationalError
 
 from .domain import Event
 from .engine import Conflict, audit, fingerprint, normalize
@@ -103,10 +106,15 @@ producer_nonces = Table(
 GENESIS = "0" * 64
 
 
+class StoreBusy(RuntimeError):
+    pass
+
+
 class Store:
     def __init__(self, url):
         self.engine = create_engine(url, pool_size=5, max_overflow=0, pool_timeout=5)
         self.sqlite = self.engine.dialect.name == "sqlite"
+        self._writer = Lock()
         if self.sqlite:
 
             @db_event.listens_for(self.engine, "connect")
@@ -122,12 +130,27 @@ class Store:
 
     @contextmanager
     def write(self):
-        with self.engine.begin() as conn:
-            if self.sqlite:
-                conn.exec_driver_sql("BEGIN IMMEDIATE")
-            else:
+        if not self.sqlite:
+            with self.engine.begin() as conn:
                 conn.execute(select(head).where(head.c.id == 1).with_for_update())
-            yield conn
+                yield conn
+            return
+
+        # Wait before taking a pooled connection. SQLite still serializes external writers.
+        if not self._writer.acquire(timeout=5):
+            raise StoreBusy("Database write queue timed out")
+        try:
+            with self.engine.begin() as conn:
+                try:
+                    conn.exec_driver_sql("BEGIN IMMEDIATE")
+                except OperationalError as error:
+                    code = getattr(error.orig, "sqlite_errorcode", 0)
+                    if code & 0xFF in {SQLITE_BUSY, SQLITE_LOCKED}:
+                        raise StoreBusy("Database writer is busy") from error
+                    raise
+                yield conn
+        finally:
+            self._writer.release()
 
     @staticmethod
     def append(conn, action, data):

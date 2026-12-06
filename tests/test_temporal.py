@@ -92,7 +92,7 @@ def test_escalation_deadline_is_inclusive():
         ("CALL_STARTED", "system", 0, {}),
         ("ESCALATION_REQUIRED", "system", 1, obligation),
     ]
-    for seconds, expected in [(61, "PASS"), (62, "VIOLATION")]:
+    for seconds, expected in [(60, "PASS"), (61, "PASS"), (62, "VIOLATION")]:
         records = fixture(
             *steps,
             ("ESCALATION_COMPLETED", "system", seconds, obligation),

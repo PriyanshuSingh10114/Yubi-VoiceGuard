@@ -121,3 +121,36 @@ def test_signed_ingestion_and_tenant_isolation(tmp_path, monkeypatch):
         assert (
             client.post("/api/v1/audit/verify-integrity", headers=operator).json()["entries"] == 2
         )
+
+
+def test_signed_ingest_reports_busy_and_preserves_nonce_for_retry(tmp_path, monkeypatch):
+    import sqlite3
+
+    from sqlalchemy import event
+
+    file = tmp_path / "busy.db"
+    monkeypatch.setenv("VOICEGUARD_OPERATOR_KEY", "test-operator")
+    monkeypatch.setenv(
+        "VOICEGUARD_PRODUCERS",
+        json.dumps({"a": {"tenant": "tenant-a", "secret_hex": SECRET.hex(), "events": CONFIGURED}}),
+    )
+    app = create_app(f"sqlite:///{file}")
+    body = json.dumps(payload("tenant-a", "busy")).encode()
+    signature = headers(body)
+
+    def short_timeout(connection, record, proxy):
+        connection.execute("PRAGMA busy_timeout=30")
+
+    with TestClient(app) as client:
+        event.listen(app.state.store.engine, "checkout", short_timeout)
+        external = sqlite3.connect(file)
+        try:
+            external.execute("BEGIN IMMEDIATE")
+            response = client.post(PATH, content=body, headers=signature)
+            assert response.status_code == 503
+            assert response.headers["Retry-After"] == "1"
+        finally:
+            external.close()
+        response = client.post(PATH, content=body, headers=signature)
+        assert response.status_code == 200
+        assert response.json()["items"][0]["revision"] == 1

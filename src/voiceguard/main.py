@@ -25,7 +25,7 @@ from .jobs import JobManager
 from .policy import canonical, default_policy, load_policy
 from .producer import authenticate, load_producers
 from .simulation import SCENARIOS, Simulation, flagship_events, generate
-from .store import Store, calls, policies, reviews
+from .store import Store, StoreBusy, calls, policies, reviews
 
 MAX_BYTES = 2_000_000
 Window = Literal["all", "1h", "24h", "7d"]
@@ -90,6 +90,14 @@ def create_app(db_url=None):
     @app.exception_handler(Conflict)
     async def conflict(request, error):
         return JSONResponse({"detail": str(error), "request_id": request.state.correlation_id}, 409)
+
+    @app.exception_handler(StoreBusy)
+    async def writer_busy(request, error):
+        return JSONResponse(
+            {"detail": str(error), "request_id": request.state.correlation_id},
+            status_code=503,
+            headers={"Retry-After": "1"},
+        )
 
     @app.get("/health")
     def health():
