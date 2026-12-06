@@ -1,5 +1,10 @@
 # VoiceGuard
 
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-2563a6.svg?logo=python&logoColor=white)](#local-development-and-tests)
+[![React 19](https://img.shields.io/badge/React-19-087ea4.svg?logo=react&logoColor=white)](#console-workflow)
+[![Docker Compose](https://img.shields.io/badge/Docker-Compose-1764a7.svg?logo=docker&logoColor=white)](#run-the-sample-evaluation)
+[![Night mode](https://img.shields.io/badge/Theme-Night_Mode-312e81.svg)](docs/screenshots/product-correction/overview-dark.png)
+
 VoiceGuard independently audits structured financial voice-agent calls and preserves the evidence behind each decision. It runs locally with synthetic workloads, an offline heuristic evaluator, and a React operations console.
 
 **Yubi Engineering Campus Challenge · Problem 4 — AI Voice Agent Safety & Invariant Verification**
