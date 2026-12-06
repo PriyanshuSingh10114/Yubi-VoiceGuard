@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛡️ VoiceGuard
+# VoiceGuard
 
 **Deterministic Safety Verification, Replay Engine & Tamper-Evident Audit Ledger for Autonomous Financial Voice Agents**
 
