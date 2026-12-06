@@ -1,0 +1,36 @@
+name: VoiceGuard
+on: [push, pull_request]
+jobs:
+  verification:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.6'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.13.1'
+      - run: uv sync --locked
+      - run: uv run --locked ruff check src tests scripts migrations
+      - run: uv run --locked pytest -q
+      - run: uv run --locked alembic upgrade head
+      - run: npm --prefix frontend ci
+      - run: npm --prefix frontend run lint
+      - run: npm --prefix frontend test
+      - run: npm --prefix frontend run build
+      - run: npx --prefix frontend playwright install --with-deps chromium
+      - name: Browser and CLI smoke
+        run: |
+          VOICEGUARD_DB=sqlite:///ci-browser.db uv run --locked python scripts/evaluation.py --check
+          VOICEGUARD_DB=sqlite:///ci-browser.db uv run --locked uvicorn voiceguard.main:app --host 127.0.0.1 --port 8123 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --fail --retry 20 --retry-connrefused http://127.0.0.1:8123/ready
+          npm --prefix frontend run e2e
+      - run: docker build --tag voiceguard:ci .
+      - name: Container smoke
+        run: docker run --rm --network none voiceguard:ci python scripts/evaluation.py --check
