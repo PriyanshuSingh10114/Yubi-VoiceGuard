@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { Link, useNavigate } from 'react-router-dom'
 import { Activity, ArrowUpRight, AudioLines, Clock3, Database, Fingerprint, GitBranch, ListChecks, Play, ShieldCheck, Sparkles } from 'lucide-react'
 import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { useApi, type Finding, type History, type Job, type Page, type Policy, type Summary } from './api'
-import { Badge, date, decisions, Empty, Feedback, number } from './ui'
+import { api, useApi, type Call, type RecordedBenchmarks, type Finding, type History, type Job, type Page, type Policy, type Summary } from './api'
+import { Badge, date, decisions, Empty, Feedback, message, number } from './ui'
 
 const outcomes = [
   {key: 'PASS', label: 'Verified compliant', tone: 'healthy'},
@@ -67,12 +68,12 @@ function ActivityView({buckets}: {buckets: History['buckets']}) {
 }
 
 const stages = [
-  {label: 'Event ingestion', icon: AudioLines, detail: 'Parse and normalize the call event envelope.'},
-  {label: 'Trust validation', icon: Fingerprint, detail: 'Check producer credentials or classify the import as untrusted.'},
-  {label: 'State replay', icon: GitBranch, detail: 'Reconstruct call state in event order.'},
-  {label: 'Invariant checks', icon: ListChecks, detail: 'Apply the pinned policy to each relevant transition.'},
-  {label: 'Semantic signals', icon: Sparkles, detail: 'Run the local heuristic evaluator separately from deterministic checks.'},
-  {label: 'Audit persistence', icon: Database, detail: 'Write the outcome and supporting evidence to the audit ledger.'},
+  {label: 'Event ingestion', icon: AudioLines, detail: 'JSON/JSONL becomes typed events. Invalid payloads, kinds or timestamps are rejected.'},
+  {label: 'Trust validation', icon: Fingerprint, detail: 'Accept a scoped signed envelope or classify an operator import as untrusted. Invalid signatures and replayed nonces are rejected.'},
+  {label: 'State replay', icon: GitBranch, detail: 'Rebuild call state from sequence slots. Gaps and time regressions create evidence issues. Conflicting identities are rejected.'},
+  {label: 'Invariant checks', icon: ListChecks, detail: 'Evaluate each event against the pinned policy and prior state. Conclusive failures produce findings linked to the triggering event.'},
+  {label: 'Semantic signals', icon: Sparkles, detail: 'Scan utterance text for local heuristic risk signals. Signals request review, while evaluator errors mark evidence incomplete.'},
+  {label: 'Audit persistence', icon: Database, detail: 'Commit events, the policy snapshot, the revision and the linked digest atomically. A failed transaction rolls back.'},
 ]
 
 function findingTitle(item: Finding, policy: Policy | undefined) {
@@ -82,6 +83,28 @@ function findingTitle(item: Finding, policy: Policy | undefined) {
 
 export function Dashboard({tenant, live}: {tenant: string; live: boolean}) {
   const [window, setWindow] = useState('all')
+  const navigate = useNavigate()
+  const query = useQueryClient()
+  const benchmarks = useApi<RecordedBenchmarks>('/benchmarks/recorded', tenant)
+  const openDemo = useMutation({
+    mutationFn: () => api<Call>('/demo/investigation', tenant, {}),
+    onSuccess: call => {
+      const finding = call.findings.find(item => item.status === 'VIOLATION')
+      const trigger = finding?.event_ids.at(-1)
+      void query.invalidateQueries({queryKey: [tenant]})
+      navigate('/calls/' + call.call_id + (trigger ? '#' + trigger : ''))
+    },
+  })
+  const generateHistory = useMutation({
+    mutationFn: () => api<Job>('/simulations', tenant, {
+      calls: 96, tenants: 1, seed: 42,
+      start_at: new Date(Date.now() - 6 * 86400000).toISOString(), spacing_seconds: 5400,
+    }),
+    onSuccess: () => {
+      setWindow('7d')
+      void query.invalidateQueries({queryKey: [tenant]})
+    },
+  })
   const summary = useApi<Summary>('/dashboard/summary?window=' + window, tenant)
   const history = useApi<History>('/dashboard/timeseries?adaptive=true&window=' + window, tenant)
   const findings = useApi<Page<Finding>>('/findings?order=recent&limit=5', tenant)
@@ -112,6 +135,11 @@ export function Dashboard({tenant, live}: {tenant: string; live: boolean}) {
         <Link to="/simulations" className="button primary"><Play size={14} /> New simulation</Link>
       </div>
     </header>
+    <section className="investigation-launch">
+      <div><h2>Investigate a revoked-consent call</h2><p>Follow a fictional billing conversation from verified identity to disclosure after revocation.</p></div>
+      <button className="button primary" disabled={openDemo.isPending} onClick={() => openDemo.mutate()}>{openDemo.isPending ? 'Loading evidence' : 'Open worked investigation'} <ArrowUpRight size={15} /></button>
+    </section>
+    {openDemo.error && <p role="alert" className="error">{message(openDemo.error)}</p>}
     <Feedback pending={summary.isPending} error={summary.error}>
       <dl className="gate-metrics" aria-label="Safety metrics">
         {metrics.map(metric => <div key={metric.label} style={{borderTopColor: 'var(--' + metric.tone + ')'}}>
@@ -122,6 +150,11 @@ export function Dashboard({tenant, live}: {tenant: string; live: boolean}) {
     <div className="gate-analytics">
       <section className="gate-panel gate-activity">
         <header><h2><Activity size={16} /> Audit Activity</h2><span>{history.data?.interval ? 'Per ' + history.data.interval + ' · ' : ''}UTC</span></header>
+        {tenant === 'tenant-1' && history.data && activityMode(history.data.buckets) !== 'trend' && <div className="history-action">
+          {generateHistory.isSuccess ? <Link className="text-link" to="/simulations">Track historical simulation</Link> :
+            <button className="button quiet" disabled={generateHistory.isPending} onClick={() => generateHistory.mutate()}>Generate sample history</button>}
+          {generateHistory.error && <p role="alert" className="error">{message(generateHistory.error)}</p>}
+        </div>}
         <Feedback pending={history.isPending} error={history.error}><ActivityView buckets={history.data?.buckets ?? []} /></Feedback>
       </section>
       <section className="gate-panel gate-distribution">
@@ -146,11 +179,17 @@ export function Dashboard({tenant, live}: {tenant: string; live: boolean}) {
       <div><AudioLines size={15} /><dt>Active simulations</dt><dd>{active?.length ?? '—'}</dd></div>
       <div><Activity size={15} /><dt>Run-average throughput</dt><dd>{jobs.error ? 'Unavailable' : running.length ? rate.toFixed(1) + ' calls/s' : active && live ? 'Idle' : '—'}</dd></div>
     </dl>
+    <section className="capacity-strip" aria-label="Measured capacity">
+      <span><strong>{(100000 / 86400).toFixed(2)} calls/s</strong> required daily average</span>
+      {benchmarks.data?.sqlite && <span><strong>{benchmarks.data.sqlite.calls_per_second.toFixed(2)} calls/s</strong> measured SQLite</span>}
+      {benchmarks.data?.http && <span><strong>{benchmarks.data.http.calls_per_second.toFixed(2)} calls/s</strong> measured local HTTP</span>}
+      <Link className="text-link" to="/benchmarks">Benchmark evidence <ArrowUpRight size={14} /></Link>
+    </section>
     <section className="gate-findings">
       <header><h2>Recent safety findings</h2><Link className="text-link" to="/violations">All findings <ArrowUpRight size={14} /></Link></header>
       <Feedback pending={findings.isPending} error={findings.error}>
         {findings.data?.items.length ? <ol>{findings.data.items.map(item => <li key={item.id}>
-          <Link to={'/calls/' + item.call_id + (item.event_ids[0] ? '#' + item.event_ids[0] : '')}>
+          <Link to={'/calls/' + item.call_id + (item.event_ids.at(-1) ? '#' + item.event_ids.at(-1) : '')}>
             <Badge value={item.severity} /><span className="gate-finding-name"><strong>{findingTitle(item, policy.data)}</strong>
               <small className="mono">{item.policy_id}{item.agent_id ? ' / ' + item.agent_id : ''}</small></span>
             <span className="gate-finding-evidence">{item.event_ids.length} evidence refs</span>

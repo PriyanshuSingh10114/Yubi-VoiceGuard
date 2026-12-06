@@ -1,0 +1,22 @@
+import { expect, test } from '@playwright/test'
+
+test('worked investigation lands on the disclosure and replays the supporting call', async ({page}) => {
+  await page.goto('/')
+  await page.getByRole('button', {name: 'Open worked investigation'}).click()
+  await expect(page).toHaveURL(/flagship-investigation#flagship-investigation\.10$/)
+  await expect(page.getByRole('heading', {name: 'Revoked consent during a billing call'})).toBeVisible()
+  const trigger = page.locator('[id="flagship-investigation.10"]')
+  await expect(trigger.getByText('Trigger event')).toBeVisible()
+  await expect(page.locator('.trace-transcript').getByText('I made a payment yesterday.', {exact: false})).toBeVisible()
+  const replay = page.getByRole('group', {name: 'Replay recorded events'})
+  await replay.getByRole('button', {name: 'Previous event'}).click()
+  await expect(replay.getByText('Sequence 9')).toBeVisible()
+  await replay.getByRole('button', {name: 'Previous event'}).click()
+  await expect(replay.getByText('Sequence 8')).toBeVisible()
+  await expect(page.locator('.finding-selected')).toHaveCount(0)
+  await expect(page.locator('.state-comparison')).toContainText('Granted')
+  await expect(page.locator('.state-comparison')).toContainText('Inactive')
+  await page.goto('/benchmarks')
+  await expect(page.getByRole('heading', {name: 'Verified acceptance benchmarks'})).toBeVisible()
+  await expect(page.getByRole('row', {name: /SQLite persistence/})).toContainText('79.74')
+})

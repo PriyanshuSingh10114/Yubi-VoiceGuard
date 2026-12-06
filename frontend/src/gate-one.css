@@ -160,3 +160,50 @@ main[data-view="overview"] { padding-top: 22px }
   .rail-collapsed .sidebar-footer { flex-direction: column }
   .rail-collapsed .rail-stream { height: 15px }
 }
+
+.investigation-launch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--signal);
+  background: var(--accent-bg);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.investigation-launch p { margin: 3px 0 0; color: var(--muted) }
+.investigation-launch > button { flex: none }
+.history-action { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px }
+.gate-activity .empty, .gate-activity .activity-snapshot { min-height: 0 }
+.capacity-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 18px; padding: 4px 0; color: var(--muted); font-size: 11px }
+.capacity-strip strong { color: var(--text); margin-right: 3px }
+.capacity-strip a { margin-left: auto; display: inline-flex; align-items: center; gap: 3px }
+.trace-replay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  position: sticky;
+  top: 56px;
+  z-index: 2;
+  padding: 7px 0;
+  background: var(--background);
+}
+.trace-replay span { color: var(--muted); font-size: 11px }
+.trace-transcript { padding: 8px 10px; margin-bottom: 12px; background: var(--surface); border-left: 2px solid var(--accent) }
+.trace-transcript summary { cursor: pointer; font-weight: 650 }
+.trace-transcript p { margin: 4px 0 8px }
+.trace-transcript ol { margin: 0; padding: 0; list-style-type: none }
+.trace-transcript li { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 8px; padding-block: 5px }
+.trace-transcript li + li { border-top: 1px solid var(--line) }
+.trace-transcript button { font: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer }
+
+.investigation-grid > .panel { overflow: visible }
+.trace-replay { padding-inline: 9px }
+.trace-transcript { margin-inline: 9px }
+
+@media (min-width: 951px) {
+  .investigation-grid > .side-stack { position: sticky; top: 62px; max-height: calc(100vh - 76px); overflow-y: auto; scrollbar-gutter: stable; padding-right: 4px }
+}

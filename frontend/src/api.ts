@@ -28,6 +28,10 @@ export type Benchmark = {
   calls_per_second: number; p50_ms: number; p95_ms: number; p99_ms: number
   seconds: number; mode: string; matrix: Record<string, number>
 }
+export type RecordedBenchmarks = Partial<Record<'core' | 'sqlite' | 'http',
+  Pick<Benchmark, 'calls_per_second' | 'p50_ms' | 'p95_ms' | 'p99_ms' | 'seconds'> &
+  {calls?: number; persisted?: number; error_rate?: number} >>
+
 export type Job = {
   id: string; status: string; total: number; processed: number; generated: number
   violations: number; reviews: number; failed: number; elapsed_seconds: number

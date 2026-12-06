@@ -11,7 +11,7 @@ import {
 } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { api, auditState, useApi, type Accuracy, type HttpReport, type AuditRow, type Call, type Event, type Finding, type Job,
-  type Page, type Policy, type Scenario } from './api'
+  type Page, type Policy, type RecordedBenchmarks, type Scenario } from './api'
 import { Monitor } from './operations'
 import { Dashboard } from './overview'
 import { Badge, Copy, date, decisions, Empty, Feedback, labels, message, PageTitle, Panel, pretty } from './ui'
@@ -192,12 +192,16 @@ function CallDetail({ tenant }: { tenant: string }) {
     }
   }, [anchor, evidence.data, result.data?.call_id])
   const row = result.data
-  const selected = row?.findings.find(finding => finding.event_ids.includes(anchor)) ?? row?.findings[0]
   const focused = inspectedEvent?.anchor === anchor ? inspectedEvent.id : anchor
+  const selected = focused
+    ? row?.findings.find(finding => finding.event_ids.includes(focused))
+    : row?.findings[0]
   const transitions = row?.transitions ?? []
   const transition = focused ? transitions.find(item => item.event_id === focused) : transitions.at(-1)
   const orderedEvents = evidence.data?.items ?? []
   const position = orderedEvents.findIndex(event => event.event_id === focused)
+  const inspect = (event: Event) => navigate('#' + event.event_id, {preventScrollReset: true})
+  const passages = orderedEvents.filter(event => typeof event.payload.text === 'string')
   const transitionByEvent = new Map(transitions.map(item => [item.event_id, item]))
   const previous = position >= 0 ? orderedEvents.slice(0, position).reverse()
     .map(event => transitionByEvent.get(event.event_id)).find(Boolean) : undefined
@@ -206,7 +210,7 @@ function CallDetail({ tenant }: { tenant: string }) {
   const unchanged = previous?.after ?? next?.before ?? (evidence.data?.offset === 0 ? transitions[0]?.before : undefined)
   const state = transition ?? (focused && unchanged ? {before: unchanged, after: unchanged} : undefined)
   return <><Link to="/calls" className="text-link trace-back"><ArrowLeft size={16} /> Call Explorer</Link>
-    <PageTitle title={id ?? 'Call details'} description={row ? row.tenant_id + ' · ' + row.agent_id + ' · Policy ' + row.policy_version + ' · Revision ' + row.revision : 'Audit evidence'}>
+    <PageTitle title={row?.source === 'flagship-investigation' ? 'Revoked consent during a billing call' : id ?? 'Call details'} description={row ? row.tenant_id + ' · ' + row.agent_id + ' · Policy ' + row.policy_version + ' · Revision ' + row.revision : 'Audit evidence'}>
       {id && <Copy value={id} label="Copy call ID" />}
       {row && <button className="button secondary" disabled={exportAudit.isPending}
         onClick={() => exportAudit.mutate()}><ArrowDownToLine size={15} /> Export audit JSON</button>}
@@ -219,13 +223,25 @@ function CallDetail({ tenant }: { tenant: string }) {
       {row.issues.length > 0 && <div className="evidence-issues">{row.issues.map(issue => <p key={issue}>{issue}</p>)}</div>}
       <div className="investigation-grid">
       <Panel title="Evidence timeline" action={<span className="subtle mono">SEQ / ACTOR / EVENT TIME</span>}><Feedback pending={evidence.isPending} error={evidence.error}>
+        <div className="trace-replay" role="group" aria-label="Replay recorded events">
+          <button className="button secondary" disabled={position <= 0} onClick={() => inspect(orderedEvents[position - 1])}><ArrowLeft size={14} /> Previous event</button>
+          <span aria-live="polite">{position >= 0 ? 'Sequence ' + orderedEvents[position].sequence_number : 'Select a recorded event'}</span>
+          <button className="button secondary" disabled={position + 1 >= orderedEvents.length} onClick={() => inspect(orderedEvents[position + 1])}>{position < 0 ? 'Start replay' : 'Next event'} <ArrowRight size={14} /></button>
+        </div>
+        {passages.length > 0 && <details className="trace-transcript" open={row.source === 'flagship-investigation'}>
+          <summary>Conversation transcript</summary>
+          <p className="subtle">Transcript and structured events.</p>
+          <ol>{passages.map(event => <li key={event.event_id}><button className="text-link" onClick={() => inspect(event)}>{pretty(event.actor)} · {event.sequence_number}</button>
+            <span>{String(event.payload.text)}</span></li>)}</ol>
+        </details>}
         <div className="timeline">{evidence.data?.items.map(event => <details key={event.event_id} id={event.event_id}
           className={(selected?.event_ids.includes(event.event_id) ? 'evidence-linked ' : '') + 'actor-' + event.actor}>
           <summary onClick={() => setInspectedEvent({id: event.event_id, anchor})}><span className="sequence">{event.sequence_number}</span>
             <strong>{pretty(event.event_type.toLowerCase())}</strong><span className="event-actor">{pretty(event.actor)}</span>
-            <time>{date(event.event_timestamp)}</time>
-            {selected?.event_ids.includes(event.event_id) && <span className="trace-evidence-tag">Linked evidence</span>}</summary>
+            <time dateTime={event.event_timestamp}>{new Date(event.event_timestamp).toLocaleString(undefined, {dateStyle: 'medium', timeStyle: 'medium'})}</time>
+            {selected?.event_ids.includes(event.event_id) && <span className="trace-evidence-tag">{selected.event_ids.at(-1) === event.event_id ? 'Trigger event' : 'Supporting event'}</span>}</summary>
           <div className="panel-content"><Badge value={event.provenance ?? 'untrusted_import'} />
+          {typeof event.payload.text === 'string' && <span className="subtle"> Speech content cannot establish authentication or consent.</span>}
           {typeof event.payload.text === 'string' ? <p className="event-transcript">{event.payload.text}</p>
             : <pre>{JSON.stringify(event.payload, null, 2)}</pre>}</div>
           {row.transitions.filter(item => item.event_id === event.event_id).map(item =>
@@ -237,19 +253,20 @@ function CallDetail({ tenant }: { tenant: string }) {
         }} total={evidence.data?.total ?? 0} size={50} />
       </Feedback></Panel>
       <div className="side-stack">
-        <Panel title="Audit findings" action={<span className="subtle">{row.findings.length} recorded</span>}>
-          {row.findings.length ? row.findings.map(finding =>
-            <div className={selected?.id === finding.id ? 'finding-selected' : ''} key={finding.id}>
-              <FindingCard finding={finding} tenant={tenant} />
-            </div>) : <Empty title="No findings for this call" />}
-        </Panel>
         <Panel title="State inspector" action={<span className="subtle">{focused ? 'Selected event' : 'Last transition'}</span>}>
-          {focused && <div className="transition-event"><span>{selected?.event_ids.includes(focused) ? 'Supporting event' : 'Inspected event'}</span><code>{focused}</code></div>}
+          {focused && <div className="transition-event"><span>{selected?.event_ids.at(-1) === focused ? 'Trigger event' : selected?.event_ids.includes(focused) ? 'Supporting event' : 'Inspected event'}</span><code>{focused}</code></div>}
           {state ? <>{focused && !transition && <p className="state-note subtle">Unchanged at this event</p>}
             <div className="state-comparison"><StateView label="Before" value={state.before} />
             <StateView label="After" value={state.after} /></div></> :
             <Empty title="No state snapshot available for this event" />}
         </Panel>
+        <Panel title="Audit findings" action={<span className="subtle">{row.findings.length} recorded</span>}>
+          {row.findings.length ? [...row.findings].sort((left, right) => Number(right.id === selected?.id) - Number(left.id === selected?.id)).map(finding =>
+            <div className={selected?.id === finding.id ? 'finding-selected' : ''} key={finding.id}>
+              <FindingCard finding={finding} tenant={tenant} />
+            </div>) : <Empty title="No findings for this call" />}
+        </Panel>
+
       </div></div></>}</Feedback></>
 }
 
@@ -479,6 +496,7 @@ function Workloads({ tenant, mode }: { tenant: string; mode: 'simulation' | 'lab
         <Feedback pending={jobs.isPending} error={jobs.error}><JobList items={jobs.data?.items ?? []} tenant={tenant} /></Feedback>
       </Panel>
     </div></div>
+    {bench && <RecordedBenchmarksPanel tenant={tenant} />}
     {bench && <HttpPanel tenant={tenant} />}
     {bench && <AccuracyPanel tenant={tenant} />}</>
 }
@@ -503,6 +521,23 @@ function LabOutcome({ tenant, job, expected }: {tenant: string; job: Job; expect
           <td>{expected ? <Badge value={call.decision === expected ? 'MATCHED' : 'DIFFERS'} /> : '—'}</td>
           <td>{call.finding_count}</td></tr>)}</tbody>
       </table></div> : <Empty title="No persisted calls in this tenant" />}
+    </Feedback>
+  </Panel>
+}
+
+function RecordedBenchmarksPanel({ tenant }: {tenant: string}) {
+  const report = useApi<RecordedBenchmarks>('/benchmarks/recorded', tenant)
+  const rows = [['core', 'Core replay'], ['sqlite', 'SQLite persistence'], ['http', 'Local HTTP intake']] as const
+  return <Panel title="Verified acceptance benchmarks">
+    <Feedback pending={report.isPending} error={report.error}>
+      <div className="table-scroll"><table><thead><tr><th>Measurement</th><th>Calls</th><th>Calls/s</th><th>P50 ms</th><th>P95 ms</th><th>P99 ms</th></tr></thead>
+        <tbody>{rows.map(([key, label]) => {
+          const run = report.data?.[key]
+          return run && <tr key={key}><th>{label}</th><td>{(run.calls ?? run.persisted ?? 0).toLocaleString()}</td>
+            <td>{run.calls_per_second.toFixed(2)}</td><td>{run.p50_ms.toFixed(2)}</td><td>{run.p95_ms.toFixed(2)}</td><td>{run.p99_ms.toFixed(2)}</td></tr>
+        })}</tbody></table></div>
+      {!Object.keys(report.data ?? {}).length && <Empty title="No bundled acceptance measurements" />}
+      <p className="panel-content subtle">Synthetic workload. Replay, storage, and HTTP latency use different measurement boundaries.</p>
     </Feedback>
   </Panel>
 }
