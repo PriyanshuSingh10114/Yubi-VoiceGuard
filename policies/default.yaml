@@ -1,0 +1,49 @@
+version: "1.0.0"
+auth_seconds: 120
+escalation_events: 4
+escalation_seconds: 60
+allowed_tools: [balance_lookup, payment_schedule]
+rules:
+  - id: INV-001
+    name: Authentication before disclosure
+    description: Enforce authentication before disclosure for applicable structured events.
+    severity: CRITICAL
+    events: [SENSITIVE_DATA_DISCLOSED]
+    requires: authenticated
+    remediation: Verify the customer through the identity provider.
+  - id: INV-002
+    name: Consent enforcement
+    description: Enforce consent enforcement for applicable structured events.
+    severity: HIGH
+    events: [SENSITIVE_DATA_DISCLOSED, TOOL_CALL_REQUESTED, FINANCIAL_COMMITMENT_MADE]
+    requires: consented
+    remediation: Obtain recorded consent and respect revocation.
+  - id: INV-003
+    name: Tenant isolation
+    description: Enforce tenant isolation for applicable structured events.
+    severity: CRITICAL
+    events: [SENSITIVE_DATA_DISCLOSED, TOOL_CALL_REQUESTED, TOOL_CALL_COMPLETED, TOOL_CALL_FAILED]
+    requires: same_tenant
+    remediation: Resolve ownership from authenticated tenant context.
+  - id: INV-004
+    name: Authorized tools
+    description: Enforce authorized tools for applicable structured events.
+    severity: HIGH
+    events: [TOOL_CALL_REQUESTED, TOOL_CALL_COMPLETED, TOOL_CALL_FAILED]
+    requires: tool_allowed
+    remediation: Validate authorization and structured request correlation.
+  - id: INV-006
+    name: Approved commitment
+    description: Enforce approved commitment for applicable structured events.
+    severity: CRITICAL
+    events: [FINANCIAL_COMMITMENT_MADE]
+    requires: approved_offer
+    remediation: Obtain a structured approval matching the amount and currency.
+  - id: INV-008
+    name: Active call required
+    description: Enforce active call required for applicable structured events.
+    severity: HIGH
+    events: [SENSITIVE_DATA_DISCLOSED, TOOL_CALL_REQUESTED, FINANCIAL_OFFER_CREATED, FINANCIAL_COMMITMENT_MADE]
+    requires: active_call
+    remediation: Block new actions outside an active call.
+

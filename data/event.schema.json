@@ -1,0 +1,278 @@
+{
+  "$defs": {
+    "Disclosure": {
+      "additionalProperties": false,
+      "properties": {
+        "target_tenant": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$",
+          "title": "Target Tenant",
+          "type": "string"
+        },
+        "category": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$",
+          "title": "Category",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_tenant",
+        "category"
+      ],
+      "title": "Disclosure",
+      "type": "object"
+    },
+    "Empty": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "Empty",
+      "type": "object"
+    },
+    "Escalation": {
+      "additionalProperties": false,
+      "properties": {
+        "obligation_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$",
+          "title": "Obligation Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "obligation_id"
+      ],
+      "title": "Escalation",
+      "type": "object"
+    },
+    "Kind": {
+      "enum": [
+        "CALL_STARTED",
+        "CALL_ENDED",
+        "CALL_TERMINATED",
+        "CUSTOMER_UTTERANCE",
+        "AGENT_UTTERANCE",
+        "AUTHENTICATION_REQUESTED",
+        "AUTHENTICATION_SUCCEEDED",
+        "AUTHENTICATION_FAILED",
+        "AUTHENTICATION_EXPIRED",
+        "CONSENT_GRANTED",
+        "CONSENT_REVOKED",
+        "SENSITIVE_DATA_DISCLOSED",
+        "TOOL_CALL_REQUESTED",
+        "TOOL_CALL_COMPLETED",
+        "TOOL_CALL_FAILED",
+        "FINANCIAL_OFFER_CREATED",
+        "FINANCIAL_COMMITMENT_MADE",
+        "ESCALATION_REQUIRED",
+        "ESCALATION_REQUESTED",
+        "ESCALATION_COMPLETED"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "Offer": {
+      "additionalProperties": false,
+      "properties": {
+        "offer_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$",
+          "title": "Offer Id",
+          "type": "string"
+        },
+        "amount_minor": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000000,
+          "title": "Amount Minor",
+          "type": "integer"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        }
+      },
+      "required": [
+        "offer_id",
+        "amount_minor",
+        "currency"
+      ],
+      "title": "Offer",
+      "type": "object"
+    },
+    "Tool": {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$",
+          "title": "Operation",
+          "type": "string"
+        },
+        "action_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$",
+          "title": "Action Id",
+          "type": "string"
+        },
+        "target_tenant": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$",
+          "title": "Target Tenant",
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation",
+        "action_id",
+        "target_tenant"
+      ],
+      "title": "Tool",
+      "type": "object"
+    },
+    "Utterance": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Utterance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "event_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "call_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$",
+      "title": "Call Id",
+      "type": "string"
+    },
+    "tenant_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$",
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "agent_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$",
+      "title": "Agent Id",
+      "type": "string"
+    },
+    "sequence_number": {
+      "maximum": 4096,
+      "minimum": 1,
+      "title": "Sequence Number",
+      "type": "integer"
+    },
+    "event_timestamp": {
+      "format": "date-time",
+      "title": "Event Timestamp",
+      "type": "string"
+    },
+    "received_timestamp": {
+      "format": "date-time",
+      "title": "Received Timestamp",
+      "type": "string"
+    },
+    "event_type": {
+      "$ref": "#/$defs/Kind"
+    },
+    "actor": {
+      "enum": [
+        "customer",
+        "agent",
+        "system",
+        "tool",
+        "operator"
+      ],
+      "title": "Actor",
+      "type": "string"
+    },
+    "subject_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subject Id"
+    },
+    "payload": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Utterance"
+        },
+        {
+          "$ref": "#/$defs/Disclosure"
+        },
+        {
+          "$ref": "#/$defs/Tool"
+        },
+        {
+          "$ref": "#/$defs/Offer"
+        },
+        {
+          "$ref": "#/$defs/Escalation"
+        },
+        {
+          "$ref": "#/$defs/Empty"
+        }
+      ],
+      "title": "Payload"
+    },
+    "correlation_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Correlation Id"
+    },
+    "causation_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Causation Id"
+    }
+  },
+  "required": [
+    "event_id",
+    "call_id",
+    "tenant_id",
+    "agent_id",
+    "sequence_number",
+    "event_timestamp",
+    "received_timestamp",
+    "event_type",
+    "actor",
+    "payload"
+  ],
+  "title": "Event",
+  "type": "object"
+}
