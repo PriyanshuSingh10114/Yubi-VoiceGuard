@@ -260,3 +260,38 @@ def test_offer_subject_mismatch_is_a_confirmed_violation():
         finding["policy_id"]
         for finding in audit(records, default_policy(), trusted=True)["findings"]
     ] == ["INV-006"]
+
+
+def test_integrity_snapshot_allows_concurrent_ingestion(tmp_path):
+    from sqlalchemy import event
+
+    db = Store(f"sqlite:///{tmp_path / 'snapshot.db'}")
+    policy = default_policy()
+    now = datetime(2026, 1, 1, tzinfo=UTC)
+    db.ingest(manual_call("before-snapshot", now), policy, trusted=True)
+    opened = ThreadEvent()
+    release = ThreadEvent()
+
+    def hold_snapshot(conn, cursor, statement, parameters, context, executemany):
+        if "FROM audit_log ORDER BY audit_log.id" in statement and not opened.is_set():
+            opened.set()
+            assert release.wait(timeout=8)
+
+    event.listen(db.engine, "after_cursor_execute", hold_snapshot)
+    try:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            verification = pool.submit(db.verify)
+            try:
+                assert opened.wait(timeout=5)
+                writer = pool.submit(
+                    db.ingest, manual_call("during-snapshot", now), policy, trusted=True
+                )
+                assert writer.result(timeout=4)["decision"] == "PASS"
+                assert not verification.done()
+            finally:
+                release.set()
+            assert verification.result(timeout=5) == {"valid": True, "entries": 1}
+        assert db.verify() == {"valid": True, "entries": 2}
+    finally:
+        event.remove(db.engine, "after_cursor_execute", hold_snapshot)
+        db.engine.dispose()

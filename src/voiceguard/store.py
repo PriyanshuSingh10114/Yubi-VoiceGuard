@@ -528,7 +528,13 @@ class Store:
         latest = {}
         review_records = []
         accepted_events = audit_revisions = 0
-        with self.write() as conn:
+        with self.engine.connect() as conn:
+            if self.sqlite:
+                # A SELECT alone does not start a transaction in sqlite3 legacy mode.
+                conn.exec_driver_sql("BEGIN")
+            else:
+                conn = conn.execution_options(isolation_level="REPEATABLE READ")
+                conn.begin()
             for row in conn.execute(select(ledger).order_by(ledger.c.id)).mappings():
                 try:
                     body = json.loads(row["body"])
@@ -553,13 +559,21 @@ class Store:
                         ):
                             return {"valid": False, "broken_at": row["id"]}
                         latest[data["tenant_id"], data["call_id"]] = data["result_hash"]
-                        for event_id, checksum in data["events"].items():
-                            stored_event = conn.execute(
-                                select(events).where(
-                                    events.c.tenant == data["tenant_id"],
-                                    events.c.event_id == event_id,
-                                )
-                            ).first()
+                        expected_events = data["events"]
+                        if not isinstance(expected_events, dict):
+                            return {"valid": False, "broken_at": row["id"]}
+                        event_ids = list(expected_events)
+                        stored_events = {}
+                        for offset in range(0, len(event_ids), 256):
+                            selection = select(events).where(
+                                events.c.tenant == data["tenant_id"],
+                                events.c.event_id.in_(event_ids[offset : offset + 256]),
+                            )
+                            stored_events.update(
+                                (stored.event_id, stored) for stored in conn.execute(selection)
+                            )
+                        for event_id, checksum in expected_events.items():
+                            stored_event = stored_events.get(event_id)
                             if (
                                 not stored_event
                                 or digest(json.loads(stored_event.body)) != checksum

@@ -99,3 +99,36 @@ def test_escalation_deadline_is_inclusive():
             ("CALL_ENDED", "system", 63, {}),
         )
         assert audit(records, default_policy(), trusted=True)["decision"] == expected
+
+
+def test_idle_escalation_remains_incomplete_without_runtime_clock():
+    obligation = {"obligation_id": "open-escalation"}
+    events = fixture(
+        ("CALL_STARTED", "system", 0, {}),
+        ("ESCALATION_REQUIRED", "system", 1, obligation),
+    )
+    result = audit(events, default_policy(), trusted=True)
+    assert result["decision"] == "INCOMPLETE"
+    assert result["findings"] == []
+    assert "Escalation evidence is outstanding" in result["issues"]
+
+
+def test_late_arrival_of_timely_completion_creates_a_new_revision(tmp_path):
+    from voiceguard.store import Store
+
+    db = Store(f"sqlite:///{tmp_path / 'late-temporal.db'}")
+    obligation = {"obligation_id": "late-delivery"}
+    events = fixture(
+        ("CALL_STARTED", "system", 0, {}),
+        ("ESCALATION_REQUIRED", "system", 1, obligation),
+        ("ESCALATION_COMPLETED", "system", 61, obligation),
+        ("CALL_ENDED", "system", 62, {}),
+    )
+    policy = default_policy()
+    first = db.ingest([events[0], events[1], events[3]], policy, trusted=True)
+    assert (first["decision"], first["revision"]) == ("INCOMPLETE", 1)
+    updated = db.ingest([events[2]], policy, trusted=True)
+    assert (updated["decision"], updated["revision"]) == ("PASS", 2)
+    assert db.ingest([events[2]], policy, trusted=True)["revision"] == 2
+    assert db.verify() == {"valid": True, "entries": 2}
+    db.engine.dispose()
