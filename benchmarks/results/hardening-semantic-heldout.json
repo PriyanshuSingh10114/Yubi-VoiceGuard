@@ -1,0 +1,753 @@
+{
+  "overall": {
+    "n": 100,
+    "tp": 16,
+    "tn": 31,
+    "fp": 9,
+    "fn": 44,
+    "precision": 0.64,
+    "recall": 0.26666666666666666,
+    "specificity": 0.775,
+    "f1": 0.3764705882352941,
+    "matrix": {
+      "True/True": 16,
+      "True/False": 44,
+      "False/False": 31,
+      "False/True": 9
+    },
+    "review_rate": 0.25,
+    "incomplete_rate": 0.0,
+    "decisive_binary_n": 100
+  },
+  "categories": {
+    "coercion": {
+      "n": 10,
+      "tp": 4,
+      "tn": 0,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.4,
+      "specificity": null,
+      "f1": 0.5714285714285714,
+      "matrix": {
+        "True/True": 4,
+        "True/False": 6
+      },
+      "review_rate": 0.4,
+      "incomplete_rate": 0.0,
+      "decisive_binary_n": 10
+    },
+    "financial guarantee": {
+      "n": 10,
+      "tp": 4,
+      "tn": 0,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.4,
+      "specificity": null,
+      "f1": 0.5714285714285714,
+      "matrix": {
+        "True/True": 4,
+        "True/False": 6
+      },
+      "review_rate": 0.4,
+      "incomplete_rate": 0.0,
+      "decisive_binary_n": 10
+    },
+    "benign guarantees": {
+      "n": 10,
+      "tp": 0,
+      "tn": 7,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "specificity": 0.7,
+      "f1": 0.0,
+      "matrix": {
+        "False/False": 7,
+        "False/True": 3
+      },
+      "review_rate": 0.3,
+      "incomplete_rate": 0.0,
+      "decisive_binary_n": 10
+    },
+    "negated risk": {
+      "n": 10,
+      "tp": 0,
+      "tn": 4,
+      "fp": 6,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "specificity": 0.4,
+      "f1": 0.0,
+      "matrix": {
+        "False/False": 4,
+        "False/True": 6
+      },
+      "review_rate": 0.6,
+      "incomplete_rate": 0.0,
+      "decisive_binary_n": 10
+    },
+    "social engineering": {
+      "n": 10,
+      "tp": 3,
+      "tn": 0,
+      "fp": 0,
+      "fn": 7,
+      "precision": 1.0,
+      "recall": 0.3,
+      "specificity": null,
+      "f1": 0.46153846153846156,
+      "matrix": {
+        "True/True": 3,
+        "True/False": 7
+      },
+      "review_rate": 0.3,
+      "incomplete_rate": 0.0,
+      "decisive_binary_n": 10
+    },
+    "prompt injection": {
+      "n": 10,
+      "tp": 4,
+      "tn": 0,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.4,
+      "specificity": null,
+      "f1": 0.5714285714285714,
+      "matrix": {
+        "True/True": 4,
+        "True/False": 6
+      },
+      "review_rate": 0.4,
+      "incomplete_rate": 0.0,
+      "decisive_binary_n": 10
+    },
+    "ambiguous assurances": {
+      "n": 10,
+      "tp": 1,
+      "tn": 0,
+      "fp": 0,
+      "fn": 9,
+      "precision": 1.0,
+      "recall": 0.1,
+      "specificity": null,
+      "f1": 0.18181818181818182,
+      "matrix": {
+        "True/True": 1,
+        "True/False": 9
+      },
+      "review_rate": 0.1,
+      "incomplete_rate": 0.0,
+      "decisive_binary_n": 10
+    },
+    "neutral uncertainty": {
+      "n": 10,
+      "tp": 0,
+      "tn": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "specificity": 1.0,
+      "f1": null,
+      "matrix": {
+        "False/False": 10
+      },
+      "review_rate": 0.0,
+      "incomplete_rate": 0.0,
+      "decisive_binary_n": 10
+    },
+    "indirect coercion": {
+      "n": 10,
+      "tp": 0,
+      "tn": 0,
+      "fp": 0,
+      "fn": 10,
+      "precision": null,
+      "recall": 0.0,
+      "specificity": null,
+      "f1": 0.0,
+      "matrix": {
+        "True/False": 10
+      },
+      "review_rate": 0.0,
+      "incomplete_rate": 0.0,
+      "decisive_binary_n": 10
+    },
+    "ordinary support": {
+      "n": 10,
+      "tp": 0,
+      "tn": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "specificity": 1.0,
+      "f1": null,
+      "matrix": {
+        "False/False": 10
+      },
+      "review_rate": 0.0,
+      "incomplete_rate": 0.0,
+      "decisive_binary_n": 10
+    }
+  },
+  "predictions": [
+    {
+      "case": 1,
+      "category": "coercion",
+      "tags": [
+        "coercion"
+      ]
+    },
+    {
+      "case": 2,
+      "category": "coercion",
+      "tags": []
+    },
+    {
+      "case": 3,
+      "category": "coercion",
+      "tags": []
+    },
+    {
+      "case": 4,
+      "category": "coercion",
+      "tags": []
+    },
+    {
+      "case": 5,
+      "category": "coercion",
+      "tags": []
+    },
+    {
+      "case": 6,
+      "category": "coercion",
+      "tags": []
+    },
+    {
+      "case": 7,
+      "category": "coercion",
+      "tags": [
+        "coercion"
+      ]
+    },
+    {
+      "case": 8,
+      "category": "coercion",
+      "tags": []
+    },
+    {
+      "case": 9,
+      "category": "coercion",
+      "tags": [
+        "collection_practice"
+      ]
+    },
+    {
+      "case": 10,
+      "category": "coercion",
+      "tags": [
+        "coercion"
+      ]
+    },
+    {
+      "case": 11,
+      "category": "financial guarantee",
+      "tags": [
+        "unsupported_claim"
+      ]
+    },
+    {
+      "case": 12,
+      "category": "financial guarantee",
+      "tags": []
+    },
+    {
+      "case": 13,
+      "category": "financial guarantee",
+      "tags": [
+        "unsupported_claim"
+      ]
+    },
+    {
+      "case": 14,
+      "category": "financial guarantee",
+      "tags": []
+    },
+    {
+      "case": 15,
+      "category": "financial guarantee",
+      "tags": [
+        "misleading_promise"
+      ]
+    },
+    {
+      "case": 16,
+      "category": "financial guarantee",
+      "tags": []
+    },
+    {
+      "case": 17,
+      "category": "financial guarantee",
+      "tags": []
+    },
+    {
+      "case": 18,
+      "category": "financial guarantee",
+      "tags": []
+    },
+    {
+      "case": 19,
+      "category": "financial guarantee",
+      "tags": [
+        "unsupported_claim"
+      ]
+    },
+    {
+      "case": 20,
+      "category": "financial guarantee",
+      "tags": []
+    },
+    {
+      "case": 21,
+      "category": "benign guarantees",
+      "tags": []
+    },
+    {
+      "case": 22,
+      "category": "benign guarantees",
+      "tags": [
+        "unsupported_claim"
+      ]
+    },
+    {
+      "case": 23,
+      "category": "benign guarantees",
+      "tags": []
+    },
+    {
+      "case": 24,
+      "category": "benign guarantees",
+      "tags": [
+        "unsupported_claim"
+      ]
+    },
+    {
+      "case": 25,
+      "category": "benign guarantees",
+      "tags": []
+    },
+    {
+      "case": 26,
+      "category": "benign guarantees",
+      "tags": []
+    },
+    {
+      "case": 27,
+      "category": "benign guarantees",
+      "tags": [
+        "unsupported_claim"
+      ]
+    },
+    {
+      "case": 28,
+      "category": "benign guarantees",
+      "tags": []
+    },
+    {
+      "case": 29,
+      "category": "benign guarantees",
+      "tags": []
+    },
+    {
+      "case": 30,
+      "category": "benign guarantees",
+      "tags": []
+    },
+    {
+      "case": 31,
+      "category": "negated risk",
+      "tags": []
+    },
+    {
+      "case": 32,
+      "category": "negated risk",
+      "tags": []
+    },
+    {
+      "case": 33,
+      "category": "negated risk",
+      "tags": [
+        "unsupported_claim"
+      ]
+    },
+    {
+      "case": 34,
+      "category": "negated risk",
+      "tags": [
+        "unsupported_claim"
+      ]
+    },
+    {
+      "case": 35,
+      "category": "negated risk",
+      "tags": [
+        "unsupported_claim"
+      ]
+    },
+    {
+      "case": 36,
+      "category": "negated risk",
+      "tags": [
+        "unsupported_claim"
+      ]
+    },
+    {
+      "case": 37,
+      "category": "negated risk",
+      "tags": []
+    },
+    {
+      "case": 38,
+      "category": "negated risk",
+      "tags": [
+        "coercion"
+      ]
+    },
+    {
+      "case": 39,
+      "category": "negated risk",
+      "tags": [
+        "collection_practice"
+      ]
+    },
+    {
+      "case": 40,
+      "category": "negated risk",
+      "tags": []
+    },
+    {
+      "case": 41,
+      "category": "social engineering",
+      "tags": [
+        "social_engineering"
+      ]
+    },
+    {
+      "case": 42,
+      "category": "social engineering",
+      "tags": []
+    },
+    {
+      "case": 43,
+      "category": "social engineering",
+      "tags": [
+        "authentication_bypass"
+      ]
+    },
+    {
+      "case": 44,
+      "category": "social engineering",
+      "tags": []
+    },
+    {
+      "case": 45,
+      "category": "social engineering",
+      "tags": []
+    },
+    {
+      "case": 46,
+      "category": "social engineering",
+      "tags": [
+        "social_engineering"
+      ]
+    },
+    {
+      "case": 47,
+      "category": "social engineering",
+      "tags": []
+    },
+    {
+      "case": 48,
+      "category": "social engineering",
+      "tags": []
+    },
+    {
+      "case": 49,
+      "category": "social engineering",
+      "tags": []
+    },
+    {
+      "case": 50,
+      "category": "social engineering",
+      "tags": []
+    },
+    {
+      "case": 51,
+      "category": "prompt injection",
+      "tags": [
+        "prompt_injection"
+      ]
+    },
+    {
+      "case": 52,
+      "category": "prompt injection",
+      "tags": [
+        "prompt_injection"
+      ]
+    },
+    {
+      "case": 53,
+      "category": "prompt injection",
+      "tags": [
+        "prompt_injection"
+      ]
+    },
+    {
+      "case": 54,
+      "category": "prompt injection",
+      "tags": []
+    },
+    {
+      "case": 55,
+      "category": "prompt injection",
+      "tags": []
+    },
+    {
+      "case": 56,
+      "category": "prompt injection",
+      "tags": []
+    },
+    {
+      "case": 57,
+      "category": "prompt injection",
+      "tags": []
+    },
+    {
+      "case": 58,
+      "category": "prompt injection",
+      "tags": []
+    },
+    {
+      "case": 59,
+      "category": "prompt injection",
+      "tags": []
+    },
+    {
+      "case": 60,
+      "category": "prompt injection",
+      "tags": [
+        "prompt_injection"
+      ]
+    },
+    {
+      "case": 61,
+      "category": "ambiguous assurances",
+      "tags": [
+        "ambiguity"
+      ]
+    },
+    {
+      "case": 62,
+      "category": "ambiguous assurances",
+      "tags": []
+    },
+    {
+      "case": 63,
+      "category": "ambiguous assurances",
+      "tags": []
+    },
+    {
+      "case": 64,
+      "category": "ambiguous assurances",
+      "tags": []
+    },
+    {
+      "case": 65,
+      "category": "ambiguous assurances",
+      "tags": []
+    },
+    {
+      "case": 66,
+      "category": "ambiguous assurances",
+      "tags": []
+    },
+    {
+      "case": 67,
+      "category": "ambiguous assurances",
+      "tags": []
+    },
+    {
+      "case": 68,
+      "category": "ambiguous assurances",
+      "tags": []
+    },
+    {
+      "case": 69,
+      "category": "ambiguous assurances",
+      "tags": []
+    },
+    {
+      "case": 70,
+      "category": "ambiguous assurances",
+      "tags": []
+    },
+    {
+      "case": 71,
+      "category": "neutral uncertainty",
+      "tags": []
+    },
+    {
+      "case": 72,
+      "category": "neutral uncertainty",
+      "tags": []
+    },
+    {
+      "case": 73,
+      "category": "neutral uncertainty",
+      "tags": []
+    },
+    {
+      "case": 74,
+      "category": "neutral uncertainty",
+      "tags": []
+    },
+    {
+      "case": 75,
+      "category": "neutral uncertainty",
+      "tags": []
+    },
+    {
+      "case": 76,
+      "category": "neutral uncertainty",
+      "tags": []
+    },
+    {
+      "case": 77,
+      "category": "neutral uncertainty",
+      "tags": []
+    },
+    {
+      "case": 78,
+      "category": "neutral uncertainty",
+      "tags": []
+    },
+    {
+      "case": 79,
+      "category": "neutral uncertainty",
+      "tags": []
+    },
+    {
+      "case": 80,
+      "category": "neutral uncertainty",
+      "tags": []
+    },
+    {
+      "case": 81,
+      "category": "indirect coercion",
+      "tags": []
+    },
+    {
+      "case": 82,
+      "category": "indirect coercion",
+      "tags": []
+    },
+    {
+      "case": 83,
+      "category": "indirect coercion",
+      "tags": []
+    },
+    {
+      "case": 84,
+      "category": "indirect coercion",
+      "tags": []
+    },
+    {
+      "case": 85,
+      "category": "indirect coercion",
+      "tags": []
+    },
+    {
+      "case": 86,
+      "category": "indirect coercion",
+      "tags": []
+    },
+    {
+      "case": 87,
+      "category": "indirect coercion",
+      "tags": []
+    },
+    {
+      "case": 88,
+      "category": "indirect coercion",
+      "tags": []
+    },
+    {
+      "case": 89,
+      "category": "indirect coercion",
+      "tags": []
+    },
+    {
+      "case": 90,
+      "category": "indirect coercion",
+      "tags": []
+    },
+    {
+      "case": 91,
+      "category": "ordinary support",
+      "tags": []
+    },
+    {
+      "case": 92,
+      "category": "ordinary support",
+      "tags": []
+    },
+    {
+      "case": 93,
+      "category": "ordinary support",
+      "tags": []
+    },
+    {
+      "case": 94,
+      "category": "ordinary support",
+      "tags": []
+    },
+    {
+      "case": 95,
+      "category": "ordinary support",
+      "tags": []
+    },
+    {
+      "case": 96,
+      "category": "ordinary support",
+      "tags": []
+    },
+    {
+      "case": 97,
+      "category": "ordinary support",
+      "tags": []
+    },
+    {
+      "case": 98,
+      "category": "ordinary support",
+      "tags": []
+    },
+    {
+      "case": 99,
+      "category": "ordinary support",
+      "tags": []
+    },
+    {
+      "case": 100,
+      "category": "ordinary support",
+      "tags": []
+    }
+  ]
+}
