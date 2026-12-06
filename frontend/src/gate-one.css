@@ -1,0 +1,162 @@
+.shell { --rail-width: 232px }
+.shell.rail-collapsed { --rail-width: 68px }
+
+.sidebar, .topbar, .gate-overview {
+  --surface: #fff;
+  --background: #f4f6fa;
+  --raised: #edf1f7;
+  --line: #dce3ed;
+  --text: #14223a;
+  --muted: #52647c;
+  --accent: #5543bd;
+  --accent-bg: #ede9ff;
+}
+[data-theme="dark"] :is(.sidebar, .topbar, .gate-overview) {
+  --surface: #111c2d;
+  --background: #0b1321;
+  --raised: #19263b;
+  --line: #27364e;
+  --text: #eaf0fc;
+  --muted: #a3b1c9;
+  --accent: #b8aaff;
+  --accent-bg: #252446;
+}
+.sidebar { background: var(--surface); border-color: var(--line); color: var(--muted); padding-top: 15px }
+.brand { color: var(--text); padding: 0 5px }
+.brand strong span { color: var(--text) }
+.brand-mark { color: var(--accent); background: var(--accent-bg); border-radius: 9px }
+.brand-mark svg:last-child { position: static; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round }
+.workspace-label { margin: 18px 0 22px; background: var(--background); border-color: var(--line) }
+.workspace-letter { background: var(--accent-bg); color: var(--accent) }
+.nav-group a { border-radius: 7px }
+.nav-group a.active { color: var(--accent); background: var(--accent-bg) }
+.nav-group a.active::before { background: var(--accent) }
+.topbar { min-height: 56px; background: var(--surface); border-color: var(--line); color: var(--text) }
+.topbar .connection { border-color: var(--line); border-radius: 999px }
+
+.body:has(main[data-view="overview"]) { background: #f4f6fa }
+[data-theme="dark"] .body:has(main[data-view="overview"]) { background: #0b1321 }
+main[data-view="overview"] { padding-top: 22px }
+.gate-overview {
+  --signal: #5949c9;
+  --healthy: #06775f;
+  --critical: #b22e56;
+  --review: #8a5b0d;
+  --unknown: #57708f;
+  --radius: 9px;
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+  color: var(--text);
+}
+[data-theme="dark"] .gate-overview {
+  --signal: #a999ff;
+  --healthy: #63ceb0;
+  --critical: #f287a5;
+  --review: #e6b668;
+  --unknown: #94aed2;
+}
+.gate-intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 3px }
+.gate-intro h1 { margin: 0; font-size: 30px; font-weight: 670; line-height: 1.14; letter-spacing: -.045em }
+.gate-intro p { color: var(--muted); margin: 5px 0 9px }
+.gate-context { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; color: var(--muted); font-size: 11px }
+.gate-context > * { background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px }
+.gate-context a:hover { color: var(--accent) }
+.gate-intro .actions { margin: 0 }
+.gate-intro .primary { background: #5944bb; border-color: #5944bb }
+.gate-intro .primary:hover { background: #6c55d1 }
+.gate-metrics, .gate-panel, .gate-health, .gate-findings {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+.gate-metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; overflow: hidden }
+.gate-metrics > div { padding: 10px 14px 11px; border-top: 2px solid; border-right: 1px solid var(--line) }
+.gate-metrics > div:last-child { border-right: 0 }
+.gate-metrics dt { font-size: 11px; font-weight: 600; color: var(--muted) }
+.gate-metrics dd { margin: 0; font-size: 26px; font-weight: 650; line-height: 1.4; letter-spacing: -.04em }
+.gate-metrics .metric-note { color: var(--muted); font-size: 11px; font-weight: 400; letter-spacing: 0 }
+.gate-analytics { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px }
+.gate-activity { grid-column: span 8 }
+.gate-distribution { grid-column: span 4 }
+.gate-panel { padding: 12px 14px }
+.gate-panel > header, .gate-pipeline > header, .gate-findings > header {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+}
+.gate-overview h2 { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 14px; font-weight: 650; letter-spacing: -.015em }
+.gate-activity h2 svg { color: var(--accent) }
+.gate-panel header > span, .gate-pipeline header > span { font-size: 11px; color: var(--muted) }
+.gate-activity .snapshot-legend { gap: 6px 12px; margin-bottom: 3px; font-size: 10px }
+.gate-distribution .posture-bar { height: 11px; margin: 16px 0 12px; border-radius: 4px }
+.gate-distribution dl { margin: 0 }
+.gate-distribution dl > div { display: flex; align-items: center; justify-content: space-between; gap: 5px; border-bottom: 1px solid var(--line); padding: 7px 0 }
+.gate-distribution dl > div:last-child { border-bottom: 0 }
+.gate-distribution dt { display: flex; align-items: center; gap: 7px; font-size: 12px }
+.gate-distribution dt i { width: 7px; height: 7px; border-radius: 2px; flex: none }
+.gate-distribution dd { margin: 0; display: flex; align-items: center; gap: 8px; font-weight: 650; white-space: nowrap }
+.gate-distribution dd span { color: var(--muted); font-size: 11px; text-align: right; min-width: 43px; font-weight: 400 }
+.gate-pipeline ol, .gate-findings ol { margin: 0; padding: 0; list-style: none }
+.gate-pipeline ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px }
+.gate-pipeline li { position: relative; min-width: 0 }
+.gate-pipeline li:not(:last-child)::after { content: ""; position: absolute; top: 20px; left: 100%; width: 14px; border-top: 1px solid var(--unknown) }
+.gate-pipeline details { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius) }
+.gate-pipeline summary { cursor: pointer; display: flex; align-items: center; gap: 7px; min-height: 39px; padding: 5px 8px; font-size: 11px; font-weight: 600 }
+.gate-pipeline summary::after { content: "+"; color: var(--muted); margin-left: auto }
+.gate-pipeline details[open] summary::after { content: "−" }
+.gate-pipeline svg { color: var(--accent); flex: none }
+.gate-pipeline details p { color: var(--muted); font-size: 11px; margin: 0; padding: 0 8px 8px }
+.gate-health { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0 }
+.gate-health > div { display: grid; align-items: center; grid-template-columns: 15px 1fr; gap: 2px 7px; padding: 8px 10px; border-right: 1px solid var(--line) }
+.gate-health > div:last-child { border-right: 0 }
+.gate-health svg { color: var(--accent) }
+.gate-health dt { color: var(--muted); font-size: 11px }
+.gate-health dd { grid-column: 2; margin: 0; font-weight: 600; font-size: 12px }
+.gate-findings { padding: 12px 14px 0 }
+.gate-findings header a { display: flex; align-items: center; gap: 4px; white-space: nowrap }
+.gate-findings li { border-top: 1px solid var(--line) }
+.gate-findings li a { display: grid; grid-template-columns: 70px minmax(0, 1fr) 98px 105px 132px 16px; align-items: center; gap: 8px; min-height: 50px; padding: 5px 3px }
+.gate-findings li a:hover { background: var(--raised) }
+.gate-findings li a > .badge { justify-self: start }
+.gate-finding-name { overflow-wrap: anywhere }
+.gate-finding-name small { display: block; font-size: 10px; color: var(--muted) }
+.gate-finding-evidence, .gate-findings time { color: var(--muted); font-size: 11px }
+.gate-findings li a > svg { color: var(--accent) }
+
+@media (max-width: 1120px) {
+  .gate-intro { align-items: flex-start; flex-direction: column }
+  .gate-pipeline summary { gap: 5px; font-size: 10px }
+  .gate-findings li a { grid-template-columns: 60px minmax(0, 1fr) 70px 85px 110px 16px }
+}
+@media (max-width: 950px) {
+  .gate-analytics > * { grid-column: 1 / -1 }
+  .gate-pipeline ol { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .gate-pipeline li:nth-child(3n)::after { display: none }
+}
+@media (max-width: 640px) {
+  .gate-overview { gap: 12px }
+  .gate-intro h1 { font-size: 27px }
+  .gate-intro .actions { flex-wrap: wrap }
+  .gate-metrics, .gate-health { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .gate-metrics > div:last-child, .gate-health > div:last-child { grid-column: 1 / -1 }
+  .gate-metrics > div:nth-child(even), .gate-health > div:nth-child(even) { border-right: 0 }
+  .gate-health > div:nth-child(n+3) { border-top: 1px solid var(--line) }
+  .gate-pipeline ol { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .gate-pipeline li:nth-child(3n)::after { display: block }
+  .gate-pipeline li:nth-child(2n)::after { display: none }
+  .gate-findings li a { display: flex; flex-wrap: wrap; gap: 5px 8px; padding-block: 8px }
+  .gate-finding-name { flex: 1; min-width: 70% }
+  .gate-findings li a > svg { margin-left: auto }
+}
+.sidebar { --radius: 8px }
+.nav-group a { min-height: 36px }
+.rail-status { flex: 1; min-width: 0 }
+.rail-stream { display: grid; place-items: center; width: 15px; flex: 0 0 15px; color: var(--muted) }
+.rail-stream.online { color: #13846a }
+[data-theme="dark"] .rail-stream.online { color: #63ceb0 }
+.rail-stream i { width: 7px; height: 7px; border-radius: 50%; background: currentColor }
+.sidebar-footer .rail-toggle { flex: none }
+@media (min-width: 851px) {
+  .rail-collapsed .sidebar-footer { flex-direction: column }
+  .rail-collapsed .rail-stream { height: 15px }
+}
